@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#173954">
+  <meta name="description" content="Capture or upload an image and listen to its text with OCR Reader by Buildiful®.">
+  <title>OCR Reader by Buildiful®</title>
+  <link rel="icon" href="./assets/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="./assets/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="./assets/favicon-16x16.png">
+  <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="./styles.css">
+  <script defer src="./js/buildiful-analytics.js"
+    data-measurement-id="G-TG14RBXLTF"
+    data-tool-name="OCR Reader"
+    data-privacy-url="./privacy.html"
+    data-events="ocr_camera,ocr_upload,ocr_complete,read_aloud"></script>
+  <script defer src="./js/app.js"></script>
+</head>
+<body>
+  <div class="page">
+    <header class="header">
+      <div class="header-inner">
+        <a class="brand" href="https://buildiful.com/" aria-label="Buildiful® website">
+          <img src="./assets/buildiful-logo-white.png" alt="Buildiful®">
+        </a>
+        <span class="divider" aria-hidden="true"></span>
+        <a class="tool-name" href="https://buildiful.github.io/ocr-reader/" aria-current="page">OCR Reader</a>
+      </div>
+    </header>
+    <main class="main">
+      <h1 class="sr-only">OCR Reader</h1>
+      <section class="reader" aria-label="Image recognition">
+        <div class="source-actions">
+          <button id="camera" class="large" type="button">Take photo</button>
+          <button id="upload" class="large secondary" type="button">Upload image</button>
+          <input id="cameraFile" type="file" accept="image/*" capture="environment" hidden>
+          <input id="imageFile" type="file" accept="image/*" hidden>
+        </div>
+        <div id="cameraPanel" class="camera-panel" hidden>
+          <video id="video" autoplay muted playsinline aria-label="Camera preview"></video>
+          <div class="controls"><button id="capture" type="button">Capture</button><button id="closeCamera" class="secondary" type="button">Close camera</button></div>
+        </div>
+        <div class="field language-field">
+          <label for="language">Text language</label>
+          <select id="language">
+            <option value="eng" data-locale="en">English</option>
+            <option value="spa" data-locale="es">Spanish</option>
+            <option value="fra" data-locale="fr">French</option>
+            <option value="deu" data-locale="de">German</option>
+            <option value="ita" data-locale="it">Italian</option>
+            <option value="por" data-locale="pt">Portuguese</option>
+            <option value="chi_tra" data-locale="zh-TW">Chinese (Traditional)</option>
+            <option value="chi_sim" data-locale="zh-CN">Chinese (Simplified)</option>
+            <option value="jpn" data-locale="ja">Japanese</option>
+            <option value="kor" data-locale="ko">Korean</option>
+          </select>
+        </div>
+        <div id="previewPanel" class="preview-panel" hidden>
+          <img id="preview" alt="Selected image for text recognition">
+          <div class="controls"><button id="rotate" type="button" class="secondary">Rotate 90°</button><button id="recognize" type="button" class="secondary">Scan again</button><button id="clearImage" type="button" class="secondary">Remove image</button></div>
+        </div>
+        <div class="status-line"><p id="status" role="status" aria-live="polite" aria-atomic="true">Take a photo or upload an image.</p><button id="cancelScan" type="button" class="secondary" hidden>Cancel scan</button></div>
+        <progress id="progress" max="100" aria-label="Text recognition progress" hidden></progress>
+      </section>
+      <section class="reader result" aria-labelledby="textLabel">
+        <label id="textLabel" for="text" class="section-label">Text</label>
+        <textarea id="text" lang="en" rows="5" spellcheck="false" placeholder="Recognized text appears here. You can also type or paste text."></textarea>
+        <div class="playback" aria-label="Read aloud controls">
+          <button id="read" class="large" type="button"><span aria-hidden="true">▶</span> Read aloud</button>
+          <button id="pause" class="secondary" type="button" disabled>Pause</button>
+          <button id="stop" class="secondary" type="button" disabled>Stop</button>
+        </div>
+        <p id="speechStatus" class="speech-status" role="status" aria-live="polite" aria-atomic="true"></p>
+        <details class="settings">
+          <summary>Voice &amp; speed</summary>
+          <div class="field"><label for="voice">Voice</label><select id="voice"></select></div>
+          <div class="field rate-field"><label for="rate">Speed <output id="rateValue" for="rate">1×</output></label><input id="rate" type="range" min="0.5" max="2" step="0.1" value="1"></div>
+          <p id="voiceNote" class="small"></p>
+        </details>
+        <div class="controls text-actions"><button id="copy" class="secondary" type="button">Copy text</button><button id="clearText" class="secondary" type="button">Clear text</button></div>
+      </section>
+      <noscript>JavaScript is required to recognize and read text.</noscript>
+    </main>
+    <footer class="footer">
+      <div class="footer-inner">
+        <span>Built by <a href="https://buildiful.com/">Buildiful®</a></span>
+        <nav class="footer-links" aria-label="Footer">
+          <a href="https://buildiful.github.io/">More Tools</a>
+          <a href="./privacy.html">Privacy</a>
+          <span>v1.0.0</span>
+        </nav>
+      </div>
+    </footer>
+  </div>
+  <div id="analyticsConsentRoot"></div>
+</body>
+</html>
